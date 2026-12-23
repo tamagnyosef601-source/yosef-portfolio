@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+/*
+ * Two rules hold the design together:
+ *   1. The page is pure neutral grey, like the walls of a grading suite, so the
+ *      videos are the only colour. The accent is used as a fill, never as text.
+ *   2. Things you press are round. Things you watch have square corners, because
+ *      rounding a corner crops the picture.
+ */
+:root {
+  --page: #1f1f1f;
+  --raised: #2a2a2a;
+  --line: #414141;
+  --control: #8a8a8a;
+  --text: #f4f4f4;
+  --soft: #b4b4b4;
+  --bad: #ff9a90;
+  --good: #8fd6a4;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --page: #e4e4e4;
+  --raised: #f5f5f5;
+  --line: #c0c0c0;
+  --control: #6e6e6e;
+  --text: #141414;
+  --soft: #4a4a4a;
+  --bad: #a3180f;
+  --good: #14602d;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-page: var(--page);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-text: var(--text);
+  --color-soft: var(--soft);
+  --color-bad: var(--bad);
+  --color-good: var(--good);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-black: #000;
+  --color-white: #fff;
+  --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  html { background: var(--page); scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+  body { color: var(--text); font-size: 1.0625rem; line-height: 1.55; }
+  button, [role="button"], label[for], summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  h1, h2, h3 { font-weight: 750; font-stretch: 110%; line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { transition-duration: 1ms !important; animation-duration: 1ms !important; animation-iteration-count: 1 !important; }
+  }
+}
+
+@layer components {
+  .shell { width: 100%; max-width: 100rem; margin-inline: auto; padding-inline: clamp(1rem, 3vw, 3rem); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 2.75rem; padding: 0.5rem 1.25rem; border-radius: 999px;
+    font-weight: 650; line-height: 1.2; white-space: nowrap;
+    border: 1.5px solid var(--control); color: var(--text); background: transparent;
+    transition: background-color 0.15s, border-color 0.15s, transform 0.1s;
+  }
+  .btn:hover:not(:disabled) { background: var(--raised); border-color: var(--text); }
+  .btn:active:not(:disabled) { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.55; }
+  .btn-main { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  .btn-main:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 86%, var(--on-accent)); border-color: transparent; }
+  .btn-icon { width: 2.75rem; padding: 0; flex: none; }
+  .btn-small { min-height: 2.25rem; padding: 0.35rem 0.9rem; font-size: 0.9375rem; }
+
+  .chip {
+    display: inline-flex; align-items: center; gap: 0.5rem; flex: none;
+    min-height: 2.75rem; padding: 0.4rem 1.05rem; border-radius: 999px;
+    border: 1.5px solid var(--line); font-weight: 550; line-height: 1.2; color: var(--text);
+    transition: background-color 0.15s, border-color 0.15s;
+  }
+  .chip:hover { border-color: var(--control); }
+  .chip[aria-pressed="true"], .chip:has(input:checked) { background: var(--text); border-color: var(--text); color: var(--page); }
+  .chip:has(input:focus-visible) { outline: 3px solid var(--text); outline-offset: 3px; }
+
+  .field { display: grid; gap: 0.4rem; }
+  .field > label, .field-label { font-weight: 600; font-size: 0.9375rem; }
+  .field-hint { color: var(--soft); font-size: 0.875rem; line-height: 1.4; }
+  .field-error { color: var(--bad); font-size: 0.9375rem; font-weight: 550; line-height: 1.4; }
+  .input {
+    width: 100%; min-height: 2.75rem; padding: 0.6rem 0.9rem; border-radius: 0.75rem;
+    background: var(--page); color: var(--text); border: 1.5px solid var(--control);
+    font-size: 1rem; /* 16px stops iPhones zooming in */
+  }
+  .input::placeholder { color: var(--soft); }
+  .input:focus-visible { outline-offset: 1px; }
+  .input[aria-invalid="true"] { border-color: var(--bad); }
+  textarea.input { min-height: 6.5rem; line-height: 1.5; resize: vertical; }
+
+  .panel { background: var(--raised); border-radius: 1rem; padding: clamp(1rem, 3vw, 1.5rem); }
+
+  /* Headline: each line fills the same measure. See lib/headline.ts */
+  .measure { max-width: min(100%, 108svh); }
+  .headline { container-type: inline-size; }
+  .headline span {
+    display: block; white-space: nowrap; letter-spacing: var(--tracking); font-kerning: none; line-height: 0.93;
+    font-weight: 800; font-size: calc(var(--size) * 100cqw); font-stretch: calc(var(--stretch) * 1%);
+  }
+
+  /* Masonry: positions come from lib/masonry.ts, so nothing moves while loading. */
+  .masonry-frame { container-type: inline-size; }
+  .masonry {
+    --n: 2; --gap: 0.75rem; --cap: 4.5rem;
+    --col: calc((100cqw - (var(--n) - 1) * var(--gap)) / var(--n));
+    --hr: var(--hr2); --hk: var(--hk2);
+    position: relative;
+    height: calc(var(--hr) * var(--col) + var(--hk) * (var(--cap) + var(--gap)));
+  }
+  .masonry > * {
+    --c: var(--c2); --r: var(--r2); --k: var(--k2);
+    position: absolute; width: var(--col);
+    left: calc(var(--c) * (var(--col) + var(--gap)));
+    top: calc(var(--r) * var(--col) + var(--k) * (var(--cap) + var(--gap)));
+    transition: left 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), top 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  @media (min-width: 800px) {
+    .masonry { --n: 3; --gap: 1.5rem; --cap: 3.75rem; --hr: var(--hr3); --hk: var(--hk3); }
+    .masonry > * { --c: var(--c3); --r: var(--r3); --k: var(--k3); }
+  }
+  @media (min-width: 1400px) {
+    .masonry { --n: 4; --hr: var(--hr4); --hk: var(--hk4); }
+    .masonry > * { --c: var(--c4); --r: var(--r4); --k: var(--k4); }
+  }
+
+  .playhead {
+    position: absolute; inset-block: 0; width: 2px; margin-left: -1px; background: var(--accent); pointer-events: none;
+  }
+  .playhead::before {
+    content: ""; position: absolute; top: 0; left: 50%; width: 11px; height: 9px; translate: -50% 0;
+    background: var(--accent); clip-path: polygon(0 0, 100% 0, 100% 45%, 50% 100%, 0 45%);
+  }
+
+  /* The player: as large as the screen allows, always the video's own shape. */
+  .player {
+    position: relative; overflow: hidden; background: #000;
+    aspect-ratio: var(--aspect);
+    width: min(100%, calc((100svh - 9rem) * var(--aspect)));
+  }
+  .player > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+}
+
+@utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
