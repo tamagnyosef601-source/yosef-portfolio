@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 export const viewport: Viewport = {
   width: "device-width", initialScale: 1, viewportFit: "cover",
-  themeColor: [{ media: "(prefers-color-scheme: dark)", color: "#1f1f1f" }, { color: "#1f1f1f" }],
+  themeColor: [{ media: "(prefers-color-scheme: dark)", color: "#000000" }, { color: "#000000" }],
 };
 
 /** Runs before the first paint, so a visitor who chose light never sees a dark flash. */

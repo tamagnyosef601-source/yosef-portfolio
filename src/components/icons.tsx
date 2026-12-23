@@ -8,6 +8,7 @@ type P = SVGProps<SVGSVGElement>;
 export const Play = (p: P) => <Icon {...p}><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none" /></Icon>;
 export const Pause = (p: P) => <Icon {...p}><path d="M8 5v14M16 5v14" strokeWidth="3.5" strokeLinecap="butt" /></Icon>;
 export const Search = (p: P) => <Icon {...p}><circle cx="10.5" cy="10.5" r="6.5" /><path d="m20 20-4.8-4.8" /></Icon>;
+export const Menu = (p: P) => <Icon {...p}><path d="M3.5 8h17M3.5 16h17" /></Icon>;
 export const Close = (p: P) => <Icon {...p}><path d="M5 5l14 14M19 5 5 19" /></Icon>;
 export const Sun = (p: P) => <Icon {...p}><circle cx="12" cy="12" r="4" /><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" /></Icon>;
 export const Moon = (p: P) => <Icon {...p}><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" /></Icon>;

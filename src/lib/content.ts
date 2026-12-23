@@ -27,9 +27,9 @@ export const basicsSchema = z.object({
 export type Basics = z.infer<typeof basicsSchema>;
 
 export const defaultBasics: Basics = {
-  name: "Yosef",
-  headline: "Video ads\nand AI video,\nfirst cut in 24–48 hours",
-  intro: "I edit short-form ads, VSLs and UGC-style content, and I make AI-generated video. Flat price per project.",
+  name: "Yosef T.",
+  headline: "Yosef T.\nVideo editor &\nAI content creator",
+  intro: "I turn raw footage and AI visuals into ads, VSLs and short-form videos that hold attention and drive action.",
   workButton: "View my work",
   hireButton: "Hire me",
   email: "",
@@ -38,7 +38,7 @@ export const defaultBasics: Basics = {
   emptyWork: "The first videos are on their way.",
   noMatches: "No videos match. Clear the filters to see everything.",
   footer: "Yosef. Freelance video editor and AI content creator, GMT+3.",
-  accent: "#ffcb05",
+  accent: "#37ff00",
   theme: "dark",
   seoTitle: "Yosef, video editor and AI content creator",
   seoDescription: "Short-form ads, VSLs, UGC-style content and AI-generated video. First cut in 24 to 48 hours, flat price per project.",

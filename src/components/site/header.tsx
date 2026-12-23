@@ -1,20 +1,9 @@
-import Link from "next/link";
 import type { Basics } from "@/lib/content";
-import { ThemeToggle } from "../theme-toggle";
+import { TopBar } from "./top-bar";
 
 export function Header({ basics }: { basics: Basics }) {
-  return (
-    <header className="sticky top-0 z-30 bg-page pt-[env(safe-area-inset-top)]">
-      <div className="shell flex h-16 items-center gap-2">
-        <Link href="/" className="mr-auto text-xl font-extrabold tracking-tight [font-stretch:125%]">{basics.name}</Link>
-        <nav aria-label="Main">
-          <Link href="/#work" className="btn border-transparent px-4">{basics.workHeading}</Link>
-        </nav>
-        <ThemeToggle />
-        {basics.email && <a className="btn btn-main" href={`mailto:${basics.email}`}>{basics.hireButton}</a>}
-      </div>
-    </header>
-  );
+  const links = ["Work", "AI video", "Pricing", "Reviews", "Contact"].map((label) => ({ label, href: `/#${label.toLowerCase().replace(" ", "-")}` }));
+  return <TopBar name={basics.name} links={links} action={{ label: basics.hireButton, href: "/#contact" }} />;
 }
 
 export function Footer({ basics }: { basics: Basics }) {
